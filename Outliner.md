@@ -145,11 +145,14 @@ The button next to the **Scene** label opens the Active Texture Types dialog. Th
 
 A mesh layer with an error gets a red diagonal-stripe background on the entire mesh block. The detail area shows the error text instead of (or alongside) stats.
 
+<img width="700" height="auto" alt="image" src="https://github.com/user-attachments/assets/5e34e7d8-4869-46c8-99d9-9cdfe2716cdf" />
+
+
 Common causes:
 
 - **No UVs** — the mesh has no UV channel. The app cannot pack it.
 - **Missing on disk** — the file the layer points to no longer exists. Right-click → Replace.
-- **Degenerate UV triangles** — one or more UV triangles have zero area. By default the app ignores these and packs the mesh anyway; you can change that in [Preferences](Preferences) → Other.
+- **Degenerate UV triangles** — one or more UV triangles have zero area, faulty IDs, etc. By default the app ignores these and packs the mesh anyway; you can change that in [Preferences](Preferences) → Other.
 
 The pack-button counter beneath the controls reports `N has errors` so you know at a glance how many layers are flagged.
 
