@@ -11,6 +11,7 @@ The top of the right panel. Always 2D — there is no 3D viewport. The Preview s
 ```
 Atlas > Albedo                          [Atlas | Source]  [WF] [SH] [reset]
 ```
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/474e5300-a9ec-449b-af63-f73c11d08e09" />
 
 Left side — a **breadcrumb** describing what you are looking at:
 
@@ -46,7 +47,7 @@ The Wireframe and Shells toggles in the header control an SVG overlay drawn on t
 
 Both toggles are independent. Both off — no overlay. Both on — shells underneath, wireframe on top.
 
-Y is automatically flipped because UV coordinates put `v=0` at the bottom while images put row 0 at the top. The overlay is aligned with the image you see.
+
 
 ## Source view
 
@@ -78,6 +79,8 @@ The filter is not saved to the project file — it always resets to "All" when y
 
 The bottom-left of the preview shows summary stats:
 
+<img width="400" height="auto" alt="image" src="https://github.com/user-attachments/assets/7359bca3-f150-416e-bf64-f104b13d5760" />
+
 - Source view, no selection: `<N> uv shells · <M> triangles` totalled across every mesh.
 - Source view, one asset selected: the same numbers for that one asset.
 - Atlas view: `<N> total shells · <W>x<H> · <bit_depth>-bit` for the currently shown atlas.
@@ -88,6 +91,8 @@ While a bake is in progress, an overlay dims the stage and shows the current pip
 
 - The preview switches automatically to atlas view (this can be disabled — see [Preferences](Preferences) → Preview → Auto-switch to atlas).
 - The status bar shows `Pack complete in N s · utilization P%` and stays that way until you start another bake or open a new project.
+
+<img width="495" height="auto" alt="image" src="https://github.com/user-attachments/assets/65c70b41-b2d3-40ae-a92b-c1f6da0db7ac" />
 
 ## Preview cache
 
