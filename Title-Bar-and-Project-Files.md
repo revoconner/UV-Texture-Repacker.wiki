@@ -6,6 +6,9 @@ The title bar handles project-level actions: starting, opening, saving, and reop
 
 From left to right (after the app icon and window title):
 
+<img width="300" height="auto" alt="image" src="https://github.com/user-attachments/assets/ced6d738-8820-4178-9ea6-558d7268e75a" />
+
+
 | Button | What it does |
 | --- | --- |
 | **New** | Starts a fresh empty project. If the current project has unsaved changes you are prompted first. |
@@ -17,6 +20,9 @@ From left to right (after the app icon and window title):
 | **Help** | Opens the **About** dialog: app name, version, copyright, and quick-link buttons (GitHub, Documentation / this wiki, License, Privacy Policy). |
 
 The window title shows the project name (or `Untitled` for an unsaved project) followed by `*` when there are unsaved changes.
+
+<img width="300" height="auto" alt="image" src="https://github.com/user-attachments/assets/5c0e0c0b-9be2-40af-9737-325ace93517a" />
+
 
 ## The `.muvp` project file
 
