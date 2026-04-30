@@ -60,7 +60,7 @@ The mesh has no UV channel. Without UVs there is nothing to repack.
 
 The optional FBX library is not installed in your build.
 
-**Fix**: download a release that bundles `fbxsdkpy`, or install `fbxsdkpy` if you built from source. As a workaround, export the mesh to OBJ or glTF — both are well-supported and lossless for the UV repacker's needs.
+**Fix**: download a release that bundles `fbxsdkpy`, or install it from source via the project's `requirements.txt` (it is hosted on Inria's GitLab package registry, not PyPI — the `requirements.txt` already points pip at the right index). As a workaround, export the mesh to OBJ or glTF — both are well-supported and lossless for the UV repacker's needs.
 
 ### glTF / glb mesh imports but UV islands look broken
 
