@@ -10,21 +10,21 @@ If you have not installed the app yet, see [Installation](Installation).
 - One or more textures per mesh (PNG, JPG, TGA, BMP, EXR, or 16-bit PNG).
 - A folder where the app can write the output atlas and the rewritten meshes.
 
-If you do not have anything handy, any pair of meshes from a free asset pack will do. UV Texture Repacker does not care where the files come from or which folder they live in — you can mix sources.
+UV Texture Repacker does not care where the files come from or which folder they live in — you can mix sources.
 
 ## Step 1: Add your meshes
 
-Click **+ Mesh** at the bottom of the [Outliner](Outliner) panel on the left, or drag mesh files onto the outliner area. A native file picker opens. Multi-select is fine; every selected mesh becomes its own row in the outliner.
+Click **+ Mesh** at the bottom of the [Outliner](Outliner) panel on the left. A native file picker opens. Multi-select is fine; every selected mesh becomes its own mesh layer in the outliner.
 
-Each mesh appears as a card. Beneath the mesh name you will see its triangle count, vertex count, UV-shell count, and bounding-box dimensions. If a mesh has no UVs, it shows a red "no UVs" stripe and will not be included in the bake.
+Each mesh appears as a mesh block (a rounded panel containing one mesh layer plus its texture-layer children). Beneath the mesh name you will see its triangle count, vertex count, UV-shell count, and bounding-box dimensions. If a mesh has no UVs, it shows a red "no UVs" stripe and will not be included in the bake.
 
-![Outliner with two mesh cards](images/getting-started-outliner.png)
+
 
 ## Step 2: Add textures
 
-Click the row of a mesh to select it, then click **+ Texture** at the bottom of the outliner. Pick the textures that go with that mesh. You can pick several at once.
+Click a mesh layer to select it, then click **+ Texture** at the bottom of the outliner. Pick the textures that go with that mesh. You can pick several at once.
 
-When textures are added, the app tries to guess each one's channel (Albedo, Normal, Roughness, etc.) from the filename — see [Channel Types](Channel-Types) for the rules. The guessed channel appears as a coloured pill on the right of the texture row. If the guess is wrong, click the pill and pick the correct channel from the dropdown.
+When textures are added, the app tries to guess each one's channel (Albedo, Normal, Roughness, etc.) from the filename — see [Channel Types](Channel-Types) for the rules. The guessed channel appears as a coloured pill on the right of the texture layer. If the guess is wrong, click the pill and pick the correct channel from the dropdown.
 
 By default the app considers two channels active: **Albedo** and **Normal**. If your textures use other channels (Roughness, Metallic, Emissive…), open the **Active Texture Types** dialog from the outliner header and add them. See [Active Texture Types](Active-Texture-Types) for the full walkthrough.
 

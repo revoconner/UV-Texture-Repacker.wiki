@@ -2,8 +2,8 @@
 
 The top of the right panel. Always 2D — there is no 3D viewport. The Preview shows whichever of these is most relevant to your current selection:
 
-- The source texture you have selected.
-- The source mesh's UV space (a black square with the UV overlay drawn on top).
+- The source texture you have selected (with the parent mesh's UV overlay on top).
+- The source mesh's UV space (a black square with the UV overlay drawn on top, when only a mesh layer is selected).
 - The packed atlas (after a bake, or whenever you flip to atlas view).
 
 ## Header row
@@ -53,10 +53,10 @@ Y is automatically flipped because UV coordinates put `v=0` at the bottom while 
 When **Source** is the active toggle:
 
 - **No selection** — combined source UVs of every mesh, drawn over a 1024 × 1024 black backdrop.
-- **One mesh selected** — that mesh's UVs over a 1024 × 1024 black backdrop. Use this to inspect a single mesh's UV layout.
-- **One texture selected** — that texture as the backdrop, with its mesh's UVs drawn on top. Use this to see how the UVs sit on the painted texture.
+- **One mesh layer selected** — that mesh's UVs over a 1024 × 1024 black backdrop. Use this to inspect a single mesh's UV layout.
+- **One texture layer selected** — that texture as the backdrop, with its parent mesh's UVs drawn on top. Use this to see how the UVs sit on the painted texture.
 
-When a mesh row (no texture) is selected, you see only the wireframe over black — the mesh has no painted source to overlay. If both Wireframe and Shells are off in this case you will see a blank black square; toggle one on, or set the **Force wireframe / Force shells** preference (see [Preferences](Preferences) → Preview) to always show something here.
+When a mesh layer (no texture) is selected, you see only the wireframe over black — the mesh has no painted source to overlay. If both Wireframe and Shells are off in this case you will see a blank black square; toggle one on, or set the **Force wireframe / Force shells** preference (see [Preferences](Preferences) → Preview) to always show something here.
 
 ## Atlas view
 

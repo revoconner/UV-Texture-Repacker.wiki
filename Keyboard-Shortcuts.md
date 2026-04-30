@@ -19,11 +19,10 @@ There is no Quit shortcut — close the window via the X button, Alt+F4, or your
 
 | Shortcut | Action |
 | --- | --- |
-| **Click** a row | Select that row. |
-| **Ctrl + click** a texture row | Add or remove from a multi-selection. |
-| **Shift + click** a texture row | Range-select between the previously clicked row and this one (within a single mesh). |
-| **Click empty area** | Clear the selection. |
-| **Right-click** a row | Open the row's context menu. |
+| **Click** a layer | Select that layer. If a multi-selection was active, this collapses it to just the clicked layer. |
+| **Ctrl + click** a texture layer | Add or remove from a multi-selection. |
+| **Shift + click** a texture layer | Range-select between the previously clicked layer and this one (within a single mesh block). |
+| **Right-click** a layer | Open the layer's context menu. |
 | **Double-click a channel** in the Active Texture Types dialog | Move it between Available and Active. |
 
 ## Preview
@@ -40,9 +39,7 @@ The preview viewer responds to mouse, not keyboard:
 
 - **Esc** does **not** close dialogs. Close them via the X, the Cancel / Close button, or by clicking the backdrop. This is intentional — many text inputs in the app would conflict with an Esc-to-close binding.
 - **Enter** does **not** confirm dialogs (with the one exception of the unsaved-changes prompt, where Enter triggers Save). Click the dedicated button.
-- **F5** does **not** reload. The app blocks F5 specifically to prevent accidental state loss.
-- **F12** does **not** open developer tools in shipped builds.
-- **Delete** does **not** remove the selected outliner row — use the **− Remove** button or the context menu. This avoids accidental deletion when editing text in the search box.
+- **Delete** does **not** remove the selected outliner layer — use the **− Remove** button or the context menu. This avoids accidental deletion when editing text in the search box.
 
 ## Things that always work, even outside the app's shortcut policy
 

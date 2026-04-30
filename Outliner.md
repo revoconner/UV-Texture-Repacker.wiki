@@ -1,21 +1,28 @@
 # Outliner
 
-The left panel of the main window. Lists every mesh in the project; each mesh expands to show its bound textures. The outliner is where you build up the input set for a bake.
+The left panel of the main window — sometimes also called the **Scene** panel. It lists every mesh you have added to the project; each mesh expands to show its bound texture children. The outliner is where you build up the input set for a bake.
 
-## Anatomy of a mesh row
+## Layers and blocks
+
+Two terms used throughout this wiki:
+
+- A **layer** is a single row in the outliner. There are **mesh layers** and **texture layers**. Texture layers can only ever exist as children of a mesh layer.
+- A **mesh block** (or **mesh layer block**) is the visual grouping of one mesh layer plus all its texture-layer children. The block is what you see as a rounded panel; it gets highlighted when any of its component layers is selected.
+
+## Anatomy of a mesh layer
 
 ```
 [v]  [#]  mesh_name             10x10x5 cm . 17 shells . 1,234 verts
 ```
 
-- **Caret** on the left — click to expand or collapse the mesh's textures.
-- **Cube icon** — visual marker for "this is a mesh".
+- **Caret** on the left — click to expand or collapse the texture-layer children.
+- **Cube icon** — visual marker for "this is a mesh layer".
 - **Mesh name** — derived from the file name. Hover for the full path.
 - **Details on the right** — bounding-box size in scene units, UV-shell count, vertex count, and (when relevant) overlap count.
 
-If a mesh has a problem — for example, no UVs — the row shows an error stripe and the details area shows the error text. Errored meshes are listed but do not get baked.
+If a mesh layer has a problem — for example, no UVs — the row shows an error stripe and the details area shows the error text. Errored mesh layers are listed but do not get baked.
 
-## Anatomy of a texture row
+## Anatomy of a texture layer
 
 ```
         [thumb]  texture_name.png     2048x2048 . PNG 8-bit    [Albedo]
@@ -27,7 +34,7 @@ If a mesh has a problem — for example, no UVs — the row shows an error strip
 - **Details on the right** — width × height and image format.
 - **Type pill** — the channel assigned to this texture (Albedo, Normal, Roughness…). Click to change.
 
-Texture rows can be dragged between meshes (see [Drag and drop](#drag-and-drop) below).
+Texture layers can be dragged between mesh blocks (see [Drag and drop](#drag-and-drop) below).
 
 ## Adding meshes
 
@@ -37,43 +44,45 @@ Three ways:
 - Right-click an empty area of the outliner and choose **Add mesh…**.
 - Use the title bar's **Open** button to open a `.muvp` project, which restores meshes saved earlier.
 
-The file picker accepts OBJ, FBX, glTF, glb, PLY, and STL. Multi-select is supported — every selected mesh becomes its own row.
+The file picker accepts OBJ, FBX, glTF, glb, PLY, and STL. Multi-select is supported — every selected mesh becomes its own mesh layer.
 
 ## Adding textures
 
 Two ways:
 
-- Select a mesh row, then click **+ Texture** at the bottom of the outliner.
-- Right-click a mesh row and choose **Add texture…**.
+- Select a mesh layer, then click **+ Texture** at the bottom of the outliner.
+- Right-click a mesh layer and choose **Add texture…**.
 
-Multi-select is supported. The app guesses each texture's channel from the filename (see [Channel Types](Channel-Types)). If a guess is wrong, click the type pill on the texture row and pick the correct channel.
+Multi-select is supported. The app guesses each texture's channel from the filename (see [Channel Types](Channel-Types)). If a guess is wrong, click the type pill on the texture layer and pick the correct channel.
 
-## Removing rows
+## Removing layers
 
-- Select one or more rows and click **− Remove** at the bottom of the outliner.
-- Or right-click a row and choose **Remove**.
+- Select one or more layers and click **− Remove** at the bottom of the outliner.
+- Or right-click a layer and choose **Remove**.
 
-Removing a mesh removes its bound textures along with it.
+Removing a mesh layer removes its texture-layer children along with it.
 
 ## Replacing a path
 
-Right-click a mesh or a texture row and choose **Replace…**. A file picker opens. Picking a new file rewires the row to that path; nothing else changes (channel assignment, position in the outliner, multi-select state are all preserved).
+Right-click a mesh or texture layer and choose **Replace…**. A file picker opens. Picking a new file rewires the layer to that path; nothing else changes (channel assignment, position in the outliner, multi-select state are all preserved).
 
-This is also how you fix a "missing on disk" row after the original file was moved.
+This is also how you fix a "missing on disk" layer after the original file was moved.
 
 ## Selecting
 
-- **Click a mesh row** to select that mesh. The preview shows the mesh's UV space (a black square with the UV overlay drawn on top).
-- **Click a texture row** to select that texture. The preview shows the texture image with the UV overlay drawn on top.
-- **Ctrl + click** a texture row to add it to a multi-selection.
-- **Shift + click** a texture row to range-select between the previously clicked row and this one. Range selection is bounded to a single mesh's children.
-- Click the **outliner background** to clear the selection. The preview falls back to "Combined source UV layout" — the UVs of every mesh stacked together.
+- **Click a mesh layer** to select it. The preview shows the mesh's UV space (a black square with the UV overlay drawn on top).
+- **Click a texture layer** to select it. The preview shows the texture image with the parent mesh's UV overlay drawn on top.
+- **Ctrl + click** a texture layer to add or remove it from a multi-selection.
+- **Shift + click** a texture layer to range-select between the previously clicked layer and this one. Range selection is bounded to a single mesh's children.
+- **Click a layer without a modifier key** to collapse a multi-selection back down to that single layer.
 
-A multi-selected set of texture rows can be drag-moved as a group, removed in one action, and re-typed in one action via the type-pill popover.
+A multi-selected set of texture layers can be drag-moved as a group, removed in one action, and re-typed in one action via the type-pill popover.
+
+The mesh block highlight follows whatever is currently selected: select any layer inside a block and the block lights up.
 
 ## Search
 
-The search input below the outliner header filters rows live as you type:
+The search input below the outliner header filters layers live as you type:
 
 - Plain text — case-insensitive substring match. `albedo` finds `wall_albedo.png` and `Albedo_2k.tga`.
 - `*` — wildcard, matches zero or more characters.
@@ -82,41 +91,43 @@ The search input below the outliner header filters rows live as you type:
 
 Filter behaviour:
 
-- A mesh row that matches keeps the whole mesh block visible (with all its textures).
-- A texture row that matches keeps its parent mesh visible but hides non-matching sibling textures.
-- A mesh whose row and all of whose textures miss the filter is hidden entirely.
+- A mesh layer that matches keeps the whole mesh block visible (with all its texture children).
+- A texture layer that matches keeps its parent mesh layer visible but hides non-matching sibling texture layers.
+- A mesh block whose mesh layer and all of whose texture layers miss the filter is hidden entirely.
 
 Clearing the search box (or clicking the small X inside the field) restores the full tree.
 
 ## Drag and drop
 
-### Texture rows between meshes
+In-app only. Dragging files in from the desktop / file manager is **not** supported — use the **+ Mesh** / **+ Texture** buttons.
 
-Drag a texture row from one mesh card and drop it onto another mesh card to move the texture binding. The texture's channel assignment is preserved.
+The app supports two in-window drag gestures:
 
-If you have a multi-selection of texture rows and you drag any one of them, the entire selection moves together.
+### Texture layers between mesh blocks
 
-### What happens to the dragged row's mesh
+Drag a texture layer from one mesh block and drop it onto another mesh block to move the texture binding. The texture's channel assignment is preserved.
+
+If you have a multi-selection of texture layers and you drag any one of them, the entire selection moves together.
 
 The source mesh loses the texture; the target mesh gains it. Channel assignment carries over. If the target mesh already has a texture in that channel, both stay — there is no automatic replacement. Use the type pill or the Active Texture Types dialog if you need to reconcile.
 
-### Dragging files from the desktop
+### Channel types between Available and Active
 
-This is currently disabled on Windows builds because of a conflict between the OS drag-from-Explorer system and the in-app drag system. Use the **+ Mesh** / **+ Texture** buttons instead. The native file picker that opens supports the same multi-select behaviour.
+Inside the [Active Texture Types](Active-Texture-Types) dialog, channels can be dragged between the **Available** and **Active** columns (or, when an orphan exists, into the **Replacement** drop zone). Full walkthrough on that page.
 
 ## Context menus
 
-Right-click on any row to see actions specific to it:
+Right-click on any layer to see actions specific to it:
 
-- **Right-click a mesh row**: Replace…, Add texture…, Remove.
-- **Right-click a texture row**: Replace…, Remove.
+- **Right-click a mesh layer**: Replace…, Add texture…, Remove.
+- **Right-click a texture layer**: Replace…, Remove.
 
-Right-clicking does not change the selection — the menu acts on the row you right-clicked, regardless of whether it was selected first.
+Right-clicking does not change the selection — the menu acts on the layer you right-clicked, regardless of whether it was selected first.
 
 ## Footer toggles
 
-- **Thumbnails** (status bar) — show or hide the small image previews on every texture row.
-- **Details** (status bar) — show or hide the right-aligned detail strings on mesh and texture rows.
+- **Thumbnails** (status bar) — show or hide the small image previews on every texture layer.
+- **Details** (status bar) — show or hide the right-aligned detail strings on mesh and texture layers.
 
 Both toggles persist per project in the `.muvp`.
 
@@ -124,21 +135,21 @@ Both toggles persist per project in the `.muvp`.
 
 The button next to the **Scene** label opens the Active Texture Types dialog. This controls which channels are available for the current project — affects both the channel pill dropdown and the filename auto-assign rules. Full walkthrough: [Active Texture Types](Active-Texture-Types).
 
-## Errored rows
+## Errored layers
 
-A mesh row with an error gets a red diagonal-stripe background on the entire mesh card. The detail area shows the error text instead of stats.
+A mesh layer with an error gets a red diagonal-stripe background on the entire mesh block. The detail area shows the error text instead of (or alongside) stats.
 
 Common causes:
 
 - **No UVs** — the mesh has no UV channel. The app cannot pack it.
-- **Missing on disk** — the file the row points to no longer exists. Right-click → Replace.
+- **Missing on disk** — the file the layer points to no longer exists. Right-click → Replace.
 - **Degenerate UV triangles** — one or more UV triangles have zero area. By default the app ignores these and packs the mesh anyway; you can change that in [Preferences](Preferences) → Other.
 
-The pack-button counter beneath the controls reports `N has errors` so you know at a glance how many rows are flagged.
+The pack-button counter beneath the controls reports `N has errors` so you know at a glance how many layers are flagged.
 
 ## See also
 
 - [Active Texture Types](Active-Texture-Types) — choosing which channels your project uses.
 - [Channel Types](Channel-Types) — filename → channel mapping rules.
-- [Preview](Preview) — what selecting a mesh or texture row shows.
+- [Preview](Preview) — what selecting a mesh or texture layer shows.
 - [Keyboard Shortcuts](Keyboard-Shortcuts).

@@ -14,7 +14,7 @@ From left to right (after the app icon and window title):
 | **Save** | Saves the current project. Prompts for a path on the first save; reuses it after that. |
 | **Save as** | Always prompts for a new path. Use to fork a project. |
 | **Preferences** | Opens the [Preferences](Preferences) dialog. |
-| **Help** | Opens this wiki in your browser. |
+| **Help** | Opens the **About** dialog: app name, version, copyright, and quick-link buttons (GitHub, Documentation / this wiki, License, Privacy Policy). |
 
 The window title shows the project name (or `Untitled` for an unsaved project) followed by `*` when there are unsaved changes.
 
@@ -26,7 +26,7 @@ A `.muvp` file is a small JSON pointer sheet, not a container archive. It stores
 - The channel assigned to each texture.
 - The active texture types list.
 - Every Atlas / Quality / Output setting (resolution, padding, dilation, filter, packer, allow-rotation, world-scale, output folder, atlas format, mesh format).
-- UI state — splitter sizes, which view (source vs atlas) was last shown.
+- UI state — which view (source vs atlas) was last shown, overlay toggle states.
 - The most recent bake's atlas paths, so reopening the project flips straight back to the atlas view.
 
 It does **not** store the meshes or textures themselves — just the paths to them. The file is small (a few kilobytes for any realistic project).
