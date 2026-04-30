@@ -12,7 +12,7 @@ This page is about how channels are assigned and how to customise that. For the 
 
 Click the coloured pill at the right end of any texture row in the [Outliner](Outliner). A popover opens listing every active channel. Click one to assign it.
 
-Multi-row tip: if you have multiple texture rows selected (Ctrl- or Shift-click in the outliner), clicking the type pill on any one of them re-types **every** row in the selection.
+Multi-row tip: if you have multiple texture layers selected (Ctrl- or Shift-click in the outliner), clicking the channel type dropdown list on any one of them re-types **every** layer in the selection.
 
 ## Filename auto-assign
 

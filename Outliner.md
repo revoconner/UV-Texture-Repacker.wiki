@@ -1,6 +1,6 @@
 # Outliner
 
-The left panel of the main window — sometimes also called the **Scene** panel. It lists every mesh you have added to the project; each mesh expands to show its bound texture children. The outliner is where you build up the input set for a bake.
+The left panel of the main window — sometimes also called the **Scene** panel. It lists every mesh you have added to the project; each mesh expands to show its bound texture children. The outliner is where you build up the input set for a pack.
 
 <img width="1800" height="auto" alt="image" src="https://github.com/user-attachments/assets/c454877b-7763-4f8b-b361-1b60f1c2f67c" />
 
@@ -22,7 +22,7 @@ Two terms used throughout this wiki:
 - **Mesh name** — derived from the file name. Hover for the full path.
 - **Details on the right** — bounding-box size in scene units, UV-shell count, vertex count, and (when relevant) overlap count.
 
-If a mesh layer has a problem — for example, no UVs — the row shows an error stripe and the details area shows the error text. Errored mesh layers are listed but do not get baked.
+If a mesh layer has a problem — for example, no UVs — the row shows an error stripe and the details area shows the error text. Errored mesh layers are listed but do not get packed.
 
 ## Anatomy of a texture layer
 
@@ -55,7 +55,7 @@ Two ways:
 - Select a mesh layer, then click **+ Texture** at the bottom of the outliner.
 - Right-click a mesh layer and choose **Add texture…**.
 
-Multi-select is supported. The app guesses each texture's channel from the filename (see [Channel Types](Channel-Types)). If a guess is wrong, click the type pill on the texture layer and pick the correct channel.
+Multi-select is supported. The app guesses each texture's channel from the filename (see [Channel Types](Channel-Types)). If a guess is wrong, click the channel type dropdown list on the texture layer and pick the correct channel.
 
 ## Removing layers
 
@@ -78,7 +78,7 @@ This is also how you fix a "missing on disk" layer after the original file was m
 - **Shift + click** a texture layer to range-select between the previously clicked layer and this one. Range selection is bounded to a single mesh's children.
 - **Click a layer without a modifier key** to collapse a multi-selection back down to that single layer.
 
-A multi-selected set of texture layers can be drag-moved as a group, removed in one action, and re-typed in one action via the type-pill popover.
+A multi-selected set of texture layers can be drag-moved as a group, removed in one action, and re-typed in one action via the channel type dropdown list popover.
 
 The mesh block highlight follows whatever is currently selected: select any layer inside a block and the block lights up.
 
@@ -111,7 +111,7 @@ Drag a texture layer from one mesh block and drop it onto another mesh block to 
 
 If you have a multi-selection of texture layers and you drag any one of them, the entire selection moves together.
 
-The source mesh loses the texture; the target mesh gains it. Channel assignment carries over. If the target mesh already has a texture in that channel, both stay — there is no automatic replacement. Use the type pill or the Active Texture Types dialog if you need to reconcile.
+The source mesh loses the texture; the target mesh gains it. Channel assignment carries over. If the target mesh already has a texture in that channel, both stay — there is no automatic replacement. Use the channel type dropdown list or the Active Texture Types dialog if you need to reconcile.
 
 ### Channel types between Available and Active
 

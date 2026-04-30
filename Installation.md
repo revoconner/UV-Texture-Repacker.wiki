@@ -47,7 +47,7 @@ Inside you will find:
 - `settings.json` — your saved preferences. See [Preferences](Preferences).
 - `recent_files.json` — the recent-files list shown in the title bar.
 
-These files are plain text and safe to delete; the app recreates them with defaults the next time you launch it. The app does not write anything else outside this folder unless you save a project (`.muvp`) or run a bake to an output folder you chose.
+These files are plain text and safe to delete; the app recreates them with defaults the next time you launch it. The app does not write anything else outside this folder unless you save a project (`.muvp`) or run a pack to an output folder you chose.
 
 ## Updating
 

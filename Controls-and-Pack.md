@@ -1,6 +1,6 @@
 # Controls and Pack
 
-The bottom of the right panel. Three groups: **Atlas**, **Quality**, **Output and Pack**. Every control here affects the **next** bake — nothing happens until you click the Pack button.
+The bottom of the right panel. Three groups: **Atlas**, **Quality**, **Output and Pack**. Every control here affects the **next** pack — nothing happens until you click the Pack button.
 
 ## Atlas group
 
@@ -10,7 +10,7 @@ Single dropdown, options `512`, `1024`, `2048`, `4096`, `8192`, `16384`, `32768`
 
 The output atlas is always square at this resolution. The bitmap packer respects this exactly. The xatlas packer treats it as a hint and may inflate the actual atlas by ~1.4 to 1.5× for better utilization — see [Concepts](Concepts#bitmap-vs-xatlas).
 
-`16384` and `32768` are slow. Use them only for film or hero-asset bakes. A 32 K bake can take several minutes; the resulting PNG can be hundreds of megabytes.
+`16384` and `32768` are slow. Use them only for film or hero-asset packs. A 32 K pack can take several minutes; the resulting PNG can be hundreds of megabytes.
 
 ### Padding (texels)
 
@@ -33,9 +33,9 @@ If you reduce padding aggressively you may start seeing colour bleed between adj
 
 Numeric input, range 4–32. Default 8.
 
-After the bake, every island's pixels are bled outward by this many texels into the empty space around it. This guards against bilinear filtering and mip generation that would otherwise pull in the empty atlas colour at island borders.
+After the pack, every island's pixels are bled outward by this many texels into the empty space around it. This guards against bilinear filtering and mip generation that would otherwise pull in the empty atlas colour at island borders.
 
-Dilation is non-optional — the only choice is how wide. A wider ring is safer at the cost of slightly more bake time.
+Dilation is non-optional — the only choice is how wide. A wider ring is safer at the cost of slightly more pack time.
 
 See [Concepts](Concepts#padding-vs-dilation) for the difference between Padding and Dilation.
 
@@ -45,7 +45,7 @@ See [Concepts](Concepts#padding-vs-dilation) for the difference between Padding 
 
 Dropdown: **Nearest**, **Bilinear** (default), **Bicubic**.
 
-The filter used when shells are scaled during the bake. Bilinear is a good general-purpose default. Nearest is appropriate for pixel art or data textures where you do not want any blending. Bicubic is slightly softer and slightly more expensive — use it for high-frequency colour textures where bilinear introduces visible aliasing.
+The filter used when shells are scaled during the pack. Bilinear is a good general-purpose default. Nearest is appropriate for pixel art or data textures where you do not want any blending. Bicubic is slightly softer and slightly more expensive — use it for high-frequency colour textures where bilinear introduces visible aliasing.
 
 This filter only affects how the source texture is sampled into the atlas. It is not a final-output filter — the engine you import the atlas into will apply its own sampling.
 
@@ -66,7 +66,7 @@ Checkbox. Available only when the packer is **Bitmap**. Auto-disabled (with a to
 
 When on, the bitmap packer is allowed to rotate any UV island by 90° counter-clockwise to fit it more tightly. Tangent-space normal maps are automatically re-shaded so the lighting on a rotated shell looks identical to its un-rotated form. You do not need to mark normal maps as such — the app infers tangent-space normals from the channel name.
 
-Use this when atlas utilization matters more than visual debugging convenience. UV space looks "messier" with rotation enabled (some islands are sideways relative to others) but the bake is correct.
+Use this when atlas utilization matters more than visual debugging convenience. UV space looks "messier" with rotation enabled (some islands are sideways relative to others) but the pack is correct.
 
 ### World-scale priority
 
@@ -82,15 +82,15 @@ See [Concepts](Concepts#world-scale-priority) for the full explanation.
 
 ### Output folder
 
-Where the bake writes its results. Use the inline **…** button to pick a folder, or paste a path into the field.
+Where the pack writes its results. Use the inline **…** button to pick a folder, or paste a path into the field.
 
-The bake writes:
+The pack writes:
 
 - One image per channel: `atlas_Albedo.png`, `atlas_Normal.png`, etc. (Extension depends on the resolved Atlas format — see below.)
 - A copy of every input mesh, with its UV channel rewritten to point into the atlas. Same file format as the input by default.
 - A small `.preview.webp` sidecar next to each atlas image — used by the Preview to load fast even at 8k+. Safe to delete; the Preview falls back to decoding the full atlas if missing.
 
-Picking an output folder that contains your **input** meshes is blocked. The bake aborts with a clear message rather than overwriting your sources.
+Picking an output folder that contains your **input** meshes is blocked. The pack aborts with a clear message rather than overwriting your sources.
 
 ### Atlas format
 
@@ -117,22 +117,22 @@ OBJ output welds positions, UVs, and normals independently by value, so reimport
 
 ### Pack button
 
-The big button at the bottom. Press it to run a bake with the current settings.
+The big button at the bottom. Press it to run a pack with the current settings.
 
-While a bake runs, the button shows a spinner and is disabled. Progress is visible in the status bar (thin line along the top edge) and in the preview overlay.
+While a pack runs, the button shows a spinner and is disabled. Progress is visible in the status bar (thin line along the top edge) and in the preview overlay.
 
-The text below the button reads `N assets queued | M has errors` (or similar). Errored assets show in the [Outliner](Outliner) with a red stripe; whether they are included in the bake depends on the **Ignore degenerate UV detection** preference (see [Preferences](Preferences) → Other).
+The text below the button reads `N assets queued | M has errors` (or similar). Errored assets show in the [Outliner](Outliner) with a red stripe; whether they are included in the pack depends on the **Ignore degenerate UV detection** preference (see [Preferences](Preferences) → Other).
 
-## After the bake
+## After the pack
 
-- The status bar reports `Pack complete in N s · utilization P%` and stays that way until you start another bake.
+- The status bar reports `Pack complete in N s · utilization P%` and stays that way until you start another pack.
 - The Preview switches to atlas view (unless you have disabled the auto-switch in [Preferences](Preferences) → Preview).
 - The output folder contains the new atlases and rewritten meshes.
 - The project's "unsaved changes" mark is **not** cleared. Pack and Save are independent.
-- Optionally, the app can open the output folder in your file manager once the bake finishes — see [Preferences](Preferences) → Other → Open output folder when done.
+- Optionally, the app can open the output folder in your file manager once the pack finishes — see [Preferences](Preferences) → Other → Open output folder when done.
 
 ## See also
 
-- [Concepts](Concepts) — what every setting on this page actually does to the bake.
-- [Preferences](Preferences) — global settings that affect how a bake runs (degenerate-UV handling, brute-force xatlas, post-bake folder open).
+- [Concepts](Concepts) — what every setting on this page actually does to the pack.
+- [Preferences](Preferences) — global settings that affect how a pack runs (degenerate-UV handling, brute-force xatlas, post-pack folder open).
 - [Title Bar and Project Files](Title-Bar-and-Project-Files) — saving these settings into a project.

@@ -62,7 +62,7 @@ When you open an existing project, that project's saved active list is used inst
 
 ### Auto-assign channels from filename
 
-Master toggle for the filename → channel guesser. On (default): newly added textures get a guessed channel based on their filename suffix. Off: every newly added texture lands on the first-active channel; you assign manually via the type pill.
+Master toggle for the filename → channel guesser. On (default): newly added textures get a guessed channel based on their filename suffix. Off: every newly added texture lands on the first-active channel; you assign manually via the channel type dropdown list.
 
 See [Channel Types](Channel-Types) for the rule details.
 
@@ -83,7 +83,7 @@ Settings related to the preview viewer.
 
 ### Auto-switch to atlas after pack
 
-On by default. After a successful bake the preview flips to atlas view automatically, so you immediately see the result. Turn off if you prefer to stay on whatever view you had — the Atlas / Source toggle is still clickable.
+On by default. After a successful pack the preview flips to atlas view automatically, so you immediately see the result. Turn off if you prefer to stay on whatever view you had — the Atlas / Source toggle is still clickable.
 
 ### Default Wireframe / Default Shells
 
@@ -127,7 +127,7 @@ Default values for the Quality group in [Controls and Pack](Controls-and-Pack).
 
 Default values for the Output and Pack group in [Controls and Pack](Controls-and-Pack).
 
-- **Default output folder** — the folder pre-filled into a fresh project's output field. Leave empty to require the user to pick one before each bake.
+- **Default output folder** — the folder pre-filled into a fresh project's output field. Leave empty to require the user to pick one before each pack.
 - **Mesh format** — the default mesh format dropdown value.
 
 ---
@@ -140,20 +140,20 @@ Behaviour toggles that don't fit elsewhere.
 
 On by default. A "degenerate" UV triangle is one whose three UV vertices are collinear or coincident — it has zero area in UV space.
 
-- **On** — the bake skips over degenerate triangles silently and packs the rest of the mesh normally. The mesh is included in the queue.
-- **Off** — meshes with any degenerate triangles are flagged as errors in the outliner and excluded from the bake.
+- **On** — the pack skips over degenerate triangles silently and packs the rest of the mesh normally. The mesh is included in the queue.
+- **Off** — meshes with any degenerate triangles are flagged as errors in the outliner and excluded from the pack.
 
-Turn off if you suspect degenerate UVs are masking real authoring problems and want the bake to surface them. Otherwise leave on.
+Turn off if you suspect degenerate UVs are masking real authoring problems and want the pack to surface them. Otherwise leave on.
 
 ### Brute-force xatlas
 
 Off by default. Only relevant when the Packer is set to **xatlas** — ignored when Bitmap is selected.
 
-When on, xatlas tries every candidate offset for every shell instead of scanning diagonally from the origin. At 4 K this can raise pack time from ~1 second to several minutes for a few percent utilization gain. Use only for final shipping bakes where atlas area matters more than iteration speed.
+When on, xatlas tries every candidate offset for every shell instead of scanning diagonally from the origin. At 4 K this can raise pack time from ~1 second to several minutes for a few percent utilization gain. Use only for final shipping packs where atlas area matters more than iteration speed.
 
 ### Open output folder when done
 
-Off by default. When on, a successful bake opens the output folder in your file manager (Explorer on Windows, Finder on macOS, etc.) so you can immediately see the new files.
+Off by default. When on, a successful pack opens the output folder in your file manager (Explorer on Windows, Finder on macOS, etc.) so you can immediately see the new files.
 
 ---
 

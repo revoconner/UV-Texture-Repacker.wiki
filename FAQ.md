@@ -15,7 +15,7 @@ You can then use the atlas + rewritten meshes as a drop-in replacement in your e
 
 UV Texture Repacker does **pixel copy**, not baking. If you already have textures you are happy with and you just want them on a shared atlas, baking is overkill — it can introduce noise, miss occluded geometry, and need cage tuning for nothing.
 
-This app skips the bake step. What the artist painted is what lands in the atlas, exactly. Bake time is independent of geometry complexity.
+This app skips the bake step. What the artist painted is what lands in the atlas, exactly. Pack time is independent of geometry complexity.
 
 It does **not** generate AO, curvature, or other rendered output. For that you still need a real bake; do that first, then bring the resulting textures into UV Texture Repacker for repacking.
 
@@ -37,7 +37,7 @@ See [Concepts → Atlas formats and bit depth](Concepts#atlas-formats-and-bit-de
 
 ## How big can the atlas be?
 
-512, 1024, 2048, 4096, 8192, 16384, or 32768 pixels per side. Output is always square. Above 4 K, bakes get noticeably slower (minutes, not seconds) and atlas files get large (hundreds of MB at 16 K). Use 16 K and 32 K for film or hero assets only.
+512, 1024, 2048, 4096, 8192, 16384, or 32768 pixels per side. Output is always square. Above 4 K, packs get noticeably slower (minutes, not seconds) and atlas files get large (hundreds of MB at 16 K). Use 16 K and 32 K for film or hero assets only.
 
 ## How do I get more atlas utilization?
 
@@ -78,9 +78,9 @@ See [Concepts → Rotation and tangent normals](Concepts#rotation-and-tangent-no
 
 ## Why is there no live preview when I change a setting?
 
-By design. Setting changes never trigger a re-bake. Bakes only happen when you press **Pack**.
+By design. Setting changes never trigger a re-pack. Packs only happen when you press **Pack**.
 
-This keeps the iteration loop predictable — you can tweak many settings and pack once, instead of waiting through implicit re-bakes after every click.
+This keeps the iteration loop predictable — you can tweak many settings and pack once, instead of waiting through implicit re-packs after every click.
 
 ## Where are my preferences stored?
 
@@ -104,7 +104,7 @@ There is a CLI for power users. It is documented in the project [README](https:/
 
 No. UV Texture Repacker does not contact any server. No telemetry, no auto-update check, no analytics.
 
-## Why does the bake folder contain `.preview.webp` files I did not ask for?
+## Why does the output folder contain `.preview.webp` files I did not ask for?
 
 Those are small thumbnail sidecars (≤ 2048 pixels per side, lossy WebP). The Preview viewer reads them instead of decoding the full atlas, so even 16 K and 32 K atlases preview instantly when you reopen the project.
 

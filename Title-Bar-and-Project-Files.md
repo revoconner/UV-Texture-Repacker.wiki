@@ -33,7 +33,7 @@ A `.muvp` file is a small JSON pointer sheet, not a container archive. It stores
 - The active texture types list.
 - Every Atlas / Quality / Output setting (resolution, padding, dilation, filter, packer, allow-rotation, world-scale, output folder, atlas format, mesh format).
 - UI state — which view (source vs atlas) was last shown, overlay toggle states.
-- The most recent bake's atlas paths, so reopening the project flips straight back to the atlas view.
+- The most recent pack's atlas paths, so reopening the project flips straight back to the atlas view.
 
 It does **not** store the meshes or textures themselves — just the paths to them. The file is small (a few kilobytes for any realistic project).
 
@@ -47,8 +47,8 @@ If many rows are missing under the same parent folder (for example you moved `D:
 
 - The **Save** button (and **Ctrl+S**) saves in place if a path is known, otherwise prompts for one.
 - **Save as** (and **Ctrl+Shift+S**) always prompts.
-- Saving never bakes. Saving and packing are independent.
-- A successful pack does **not** clear the unsaved-changes mark — the bake's results are stored separately and are not part of the project file's "is the input set clean" question.
+- Saving never packs. Saving and packing are independent.
+- A successful pack does **not** clear the unsaved-changes mark — the pack's results are stored separately and are not part of the project file's "is the input set clean" question.
 
 ## Unsaved-changes prompt
 

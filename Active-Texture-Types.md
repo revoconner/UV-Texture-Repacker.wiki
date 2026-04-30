@@ -8,7 +8,7 @@ A texture in UV Texture Repacker has a **channel** — a label that says what ki
 
 The **Active Texture Types** list controls which channels are available in the current project. It limits both:
 
-- The dropdown choices on the per-row type pill.
+- The dropdown choices on the per-row channel type dropdown list.
 - The filename auto-assign rules — only active channels can be guessed from filenames.
 
 ## Opening the dialog
@@ -108,7 +108,7 @@ Click **Close** at any time to discard everything and start over.
 ## What happens after Confirm
 
 - The Active list is committed.
-- Per-row type pills now offer only the active channels in their dropdowns.
+- Per-row channel type dropdown lists now offer only the active channels.
 - Filename auto-assign on newly added textures uses only the active channels.
 - Existing texture rows whose channel is no longer in the active list (and that you did not give a replacement) are removed.
 
@@ -118,12 +118,12 @@ Add channels to Active when:
 
 - Your project uses a channel beyond the default Albedo / Normal pair.
 - You want filename auto-assign to recognise that channel when you drop new textures in.
-- You plan to bake an atlas for that channel.
+- You plan to pack an atlas for that channel.
 
-There is no real cost to having more channels active. The pill dropdown gets a bit longer, and the auto-assigner has more rules to consider. The bake itself only writes atlases for channels that have at least one assigned texture.
+There is no real cost to having more channels active. The dropdown gets a bit longer, and the auto-assigner has more rules to consider. The pack itself only writes atlases for channels that have at least one assigned texture.
 
 ## See also
 
 - [Channel Types](Channel-Types) — the filename → channel rules and how to customise them.
-- [Outliner](Outliner) — assigning channels per row via the type pill.
+- [Outliner](Outliner) — assigning channels per row via the channel type dropdown list.
 - [Preferences](Preferences) — setting the default Active list, renaming custom channels, regex overrides.

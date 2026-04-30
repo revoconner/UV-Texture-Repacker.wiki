@@ -85,7 +85,7 @@ The file the row points to is gone (you moved the source folder, renamed a file,
 
 The filename did not match the rule for the channel you wanted.
 
-**Fix**: click the type pill on the texture row and pick the right channel. If this happens repeatedly with your studio's filename convention, set a custom regex in [Preferences](Preferences) → Channel match rules so the auto-assign matches your convention next time.
+**Fix**: click the channel type dropdown list on the texture layer and pick the right channel. If this happens repeatedly with your studio's filename convention, set a custom regex in [Preferences](Preferences) → Channel match rules so the auto-assign matches your convention next time.
 
 ### "EXR not supported"
 
@@ -157,7 +157,7 @@ If none of the above apply and a 4 K bitmap Pack takes more than a minute, file 
 
 The exporter welds positions, UVs, and normals independently by value. If your DCC still sees split vertices, check the import settings — disable any "split by UV seam" / "split by smoothing" import options.
 
-If the issue persists, try setting the Mesh format dropdown to **OBJ** and re-baking. OBJ has the most predictable behaviour across DCCs.
+If the issue persists, try setting the Mesh format dropdown to **OBJ** and re-packing. OBJ has the most predictable behaviour across DCCs.
 
 ### Atlas borders show dark fringes in-engine
 

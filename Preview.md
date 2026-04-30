@@ -4,7 +4,7 @@ The top of the right panel. Always 2D — there is no 3D viewport. The Preview s
 
 - The source texture you have selected (with the parent mesh's UV overlay on top).
 - The source mesh's UV space (a black square with the UV overlay drawn on top, when only a mesh layer is selected).
-- The packed atlas (after a bake, or whenever you flip to atlas view).
+- The packed atlas (after a pack, or whenever you flip to atlas view).
 
 ## Header row
 
@@ -61,19 +61,19 @@ When a mesh layer (no texture) is selected, you see only the wireframe over blac
 
 ## Atlas view
 
-After a successful bake the app automatically flips to atlas view. You can also flip to it manually any time via the **Atlas / Source** toggle (provided you have packed at least once).
+After a successful pack the app automatically flips to atlas view. You can also flip to it manually any time via the **Atlas / Source** toggle (provided you have packed at least once).
 
-The atlas view shows the packed atlas image with the bake's combined UV layout drawn on top.
+The atlas view shows the packed atlas image with the pack's combined UV layout drawn on top.
 
 ### Channel selector
 
-A pill dropdown on the right of the header lists every channel atlas the bake produced (Albedo, Normal, Roughness…). Clicking it opens a popover with one entry per channel; the swatch on the left of each entry is the channel's colour.
+A pill dropdown on the right of the header lists every channel atlas the pack produced (Albedo, Normal, Roughness…). Clicking it opens a popover with one entry per channel; the swatch on the left of each entry is the channel's colour.
 
 ### Atlas mesh filter
 
 A second pill dropdown sits to the left of the channel selector. Default is **All output mesh UV** — every output mesh contributes triangles to the overlay. Pick a single output mesh and the overlay narrows to only that mesh's UVs in the atlas — useful for "show me where mesh X actually lives in the atlas".
 
-The filter is not saved to the project file — it always resets to "All" when you reopen a project. If you re-bake and the mesh you had filtered to is no longer in the output (you removed it), the filter silently degrades back to "All".
+The filter is not saved to the project file — it always resets to "All" when you reopen a project. If you re-pack and the mesh you had filtered to is no longer in the output (you removed it), the filter silently degrades back to "All".
 
 ### Legend
 
@@ -85,27 +85,27 @@ The bottom-left of the preview shows summary stats:
 - Source view, one asset selected: the same numbers for that one asset.
 - Atlas view: `<N> total shells · <W>x<H> · <bit_depth>-bit` for the currently shown atlas.
 
-## Preview during a bake
+## Preview during a pack
 
-While a bake is in progress, an overlay dims the stage and shows the current pipeline stage and a percentage. The thin progress line in the status bar tracks the same percentage. When the bake completes:
+While a pack is in progress, an overlay dims the stage and shows the current pipeline stage and a percentage. The thin progress line in the status bar tracks the same percentage. When the pack completes:
 
 - The preview switches automatically to atlas view (this can be disabled — see [Preferences](Preferences) → Preview → Auto-switch to atlas).
-- The status bar shows `Pack complete in N s · utilization P%` and stays that way until you start another bake or open a new project.
+- The status bar shows `Pack complete in N s · utilization P%` and stays that way until you start another pack or open a new project.
 
 <img width="495" height="auto" alt="image" src="https://github.com/user-attachments/assets/65c70b41-b2d3-40ae-a92b-c1f6da0db7ac" />
 
 ## Preview cache
 
-The preview decoder is fast even on large atlases because every channel atlas gets a small `.preview.webp` sidecar written next to it during the bake. The Preview reads the sidecar instead of decoding the full atlas, so an 8k or 16k atlas previews instantly. If you edit an atlas externally, the sidecar's modification time is older than the atlas — the Preview detects this and falls back to decoding the full file.
+The preview decoder is fast even on large atlases because every channel atlas gets a small `.preview.webp` sidecar written next to it during the pack. The Preview reads the sidecar instead of decoding the full atlas, so an 8k or 16k atlas previews instantly. If you edit an atlas externally, the sidecar's modification time is older than the atlas — the Preview detects this and falls back to decoding the full file.
 
 ## Things to know
 
-- **The preview never re-bakes anything.** Switching settings, switching channels, toggling the wireframe — none of these run the packer. The bake only happens when you press **Pack**.
+- **The preview never re-packs anything.** Switching settings, switching channels, toggling the wireframe — none of these run the packer. The pack only happens when you press **Pack**.
 - **The preview is 2D only.** There is no 3D viewport. If you need to verify the atlas on a mesh, take the output mesh and packed atlas into your DCC or engine.
 - **Atlases are square.** The atlas resolution control is one number (not W × H). A non-square xatlas layout is embedded in a square; unused area stays black.
 
 ## See also
 
 - [Outliner](Outliner) — selection and what the preview shows.
-- [Controls and Pack](Controls-and-Pack) — the settings that drive the next bake.
+- [Controls and Pack](Controls-and-Pack) — the settings that drive the next pack.
 - [Concepts](Concepts) — UV shells, padding, dilation, packer choice.

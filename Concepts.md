@@ -1,6 +1,6 @@
 # Concepts
 
-A short reference for what every important setting actually does to the bake. Read top to bottom or jump to a section.
+A short reference for what every important setting actually does to the pack. Read top to bottom or jump to a section.
 
 - [Pixel-copy vs baking](#pixel-copy-vs-baking)
 - [UV shells](#uv-shells)
@@ -28,8 +28,8 @@ UV Texture Repacker does not bake. It does **pixel copy**: for every output texe
 What this means for you:
 
 - **What the artist painted is what lands in the atlas.** No noise, no bias, no dropped pixels behind occluders.
-- **No cage to tune, no renderer to set up.** The bake is a pure 2D operation.
-- **Bake time is independent of geometric complexity.** A million-triangle hero asset and a hundred-triangle prop bake in roughly the same time at the same atlas resolution.
+- **No cage to tune, no renderer to set up.** The pack is a pure 2D operation.
+- **Pack time is independent of geometric complexity.** A million-triangle hero asset and a hundred-triangle prop pack in roughly the same time at the same atlas resolution.
 - **The trade-off**: this only repacks **existing** textures. It does not generate AO, curvature, or any other rendered output. For that you need a real bake — do that in your DCC first, then bring the resulting textures into UV Texture Repacker for repacking.
 
 ---
@@ -51,7 +51,7 @@ The number of shells per asset is shown in the [Outliner](Outliner) row's detail
 
 ## Padding vs Dilation
 
-Both reserve space around UV islands, but they do different things at different stages of the bake.
+Both reserve space around UV islands, but they do different things at different stages of the pack.
 
 ### Padding
 
@@ -61,7 +61,7 @@ Padding exists to give Dilation room to operate without bleeding one shell's pix
 
 ### Dilation
 
-A post-process step that runs **after** the bake finishes. For every empty pixel within `N` texels of a shell border, the dilation step copies the colour of the nearest in-shell pixel. The result is a "ring" of bled colour extending outward from each shell.
+A post-process step that runs **after** the pack finishes. For every empty pixel within `N` texels of a shell border, the dilation step copies the colour of the nearest in-shell pixel. The result is a "ring" of bled colour extending outward from each shell.
 
 Dilation exists because:
 
@@ -125,7 +125,7 @@ UV space looks "messier" — some islands are sideways relative to others. The a
 
 A tangent-space normal map encodes a normal vector in the **tangent frame** of the surface. The tangent frame depends on the UV orientation. If you rotate the UVs by 90°, the tangent frame on the surface rotates with them — and the normal vector encoded in the texture must rotate by the same amount, otherwise lighting on the rotated shell looks wrong.
 
-The app does this re-encoding automatically. Whenever a tangent-space normal channel is being baked and a shell ended up rotated, the pixels for that shell are re-shaded by the rule:
+The app does this re-encoding automatically. Whenever a tangent-space normal channel is being packed and a shell ended up rotated, the pixels for that shell are re-shaded by the rule:
 
 ```
 (R, G, B)  ->  (1 - G, R, B)
@@ -183,4 +183,4 @@ EXR atlases can be opened by most DCCs and engines. PNG 16-bit is supported by U
 
 - [Controls and Pack](Controls-and-Pack) — the controls these concepts apply to.
 - [Channel Types](Channel-Types) — how channel names are detected from filenames.
-- [Preferences](Preferences) — global toggles that affect bake behaviour.
+- [Preferences](Preferences) — global toggles that affect pack behaviour.

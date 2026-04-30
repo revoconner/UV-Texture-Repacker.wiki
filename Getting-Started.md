@@ -22,7 +22,7 @@ Click **+ Mesh** at the bottom of the [Outliner](Outliner) panel on the left. A 
 <img width="300" height="auto" alt="image" src="https://github.com/user-attachments/assets/eff6c4d0-7a60-4d55-b33c-f7ef0218069d" /><br>
 <code>Right click and select Add mesh or click the button</code><br></div>
 
-Each mesh appears as a mesh block (a rounded panel containing one mesh layer plus its texture-layer children). Beneath the mesh name you will see its triangle count, vertex count, UV-shell count, and bounding-box dimensions. If a mesh has no UVs, it shows a red "no UVs" stripe and will not be included in the bake.
+Each mesh appears as a mesh block (a rounded panel containing one mesh layer plus its texture-layer children). Beneath the mesh name you will see its triangle count, vertex count, UV-shell count, and bounding-box dimensions. If a mesh has no UVs, it shows a red "no UVs" stripe and will not be included in the pack.
 
 <div align="center">
 <img width="300" height="auto" alt="image" src="https://github.com/user-attachments/assets/f52396c5-c558-4aab-9ad4-7fdf573b7340" /><br>
