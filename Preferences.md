@@ -22,6 +22,9 @@ Project file     (the values stored in the currently-loaded .muvp;
                   applies only while that project is open)
 ```
 
+<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/d5737cc8-c099-4d71-a407-b8fcc7972e50" />
+
+
 You normally only deal with the **User** tier. The **Managed** tier exists for studios that want to ship a baseline configuration to every workstation; it is empty unless someone explicitly creates it.
 
 ## Saving and reverting
