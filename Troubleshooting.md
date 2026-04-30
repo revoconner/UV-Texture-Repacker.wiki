@@ -2,7 +2,22 @@
 
 Symptoms and what to try, in roughly the order they crop up.
 
-## Installation and launch
+<details>
+<summary><h2>Preview</h2></summary>
+
+### The selected layer is not being previewed.
+
+If the preview is in "Atlas" mode, only the atlas is previewed. Selecting any layer in the outliner has no effect.
+
+**Fix**: Switch to "Source" mode.
+
+</details>
+
+---
+
+
+<details>
+<summary><h2>Installation and launch</h2></summary>
 
 ### "WebView2 not found" on Windows
 
@@ -28,9 +43,12 @@ WebView2 (Windows) sometimes hangs on first paint after a system update.
 
 **Fix**: close the app, end any leftover WebView2 processes in Task Manager, relaunch. If it persists, reinstall the WebView2 runtime.
 
+</details>
+
 ---
 
-## Loading meshes
+<details>
+<summary><h2>Loading meshes</h2></summary>
 
 ### "no UVs" on a mesh row
 
@@ -56,9 +74,12 @@ The file the row points to is gone (you moved the source folder, renamed a file,
 
 **Fix**: right-click the row → **Replace…** and pick the new path. If many rows are missing under the same parent folder, fixing one will offer to rebase the rest under the same new root.
 
+</details>
+
 ---
 
-## Loading textures
+<details>
+<summary><h2>Loading textures</h2></summary>
 
 ### Texture imports but the channel guess is wrong
 
@@ -78,9 +99,12 @@ Inspection failed (corrupt file, locked by another process).
 
 **Fix**: open the file in an image viewer to confirm it is intact. Re-export if needed. Re-add via the **Replace…** context menu.
 
+</details>
+
 ---
 
-## Channels and Active Texture Types
+<details>
+<summary><h2>Channels and Active Texture Types</h2></summary>
 
 ### A channel I want to use is greyed out
 
@@ -100,31 +124,34 @@ Custom channel renames are stored in your local preferences, not in the project 
 
 This is by design. Coordinate slot usage with your team if it matters.
 
+</details>
+
 ---
 
-## The bake itself
+<details>
+<summary><h2>The pack itself</h2></summary>
 
-### Bake aborts: "output folder is inside the input folder"
+### Pack aborts: "output folder is inside the input folder"
 
 The folder you picked for the output contains one or more of your source meshes. The app refuses to overwrite your sources.
 
 **Fix**: pick an output folder that is **outside** the folder hierarchy containing your inputs. A separate `out/` directory at the project root works fine.
 
-### Bake aborts: "every asset has degenerate UVs"
+### Pack aborts: "every asset has degenerate UVs"
 
 Every mesh in the project has at least one zero-area UV triangle, **and** the **Ignore degenerate UV detection** preference is **off**.
 
-**Fix**: turn **Ignore degenerate UV detection** back on in [Preferences](Preferences) → Other Options. Then re-bake. The degenerate triangles will be skipped silently.
+**Fix**: turn **Ignore degenerate UV detection** back on in [Preferences](Preferences) → Other Options. Then re-Pack. The degenerate triangles will be skipped silently.
 
-### Bake takes much longer than expected
+### Pack takes much longer than expected
 
 Three common causes:
 
 - You are at 16 K or 32 K resolution. These are inherently slow — minutes, not seconds. Drop to 4 K for iteration; reserve 16 K + for finals.
-- You enabled **Brute-force xatlas** in preferences. This raises pack time 10–100×. Turn it off for iteration; only enable it for the final shipping bake.
+- You enabled **Brute-force xatlas** in preferences. This raises pack time 10–100×. Turn it off for iteration; only enable it for the final shipping Pack.
 - The project has dozens of channels active. Each channel does its own transfer + dilation pass, so 12 channels take 6× as long as 2.
 
-If none of the above apply and a 4 K bitmap bake takes more than a minute, file a bug with the project file attached.
+If none of the above apply and a 4 K bitmap Pack takes more than a minute, file a bug with the project file attached.
 
 ### Atlas comes out fine but the mesh I get back looks "exploded" in Blender / 3ds Max
 
@@ -136,17 +163,20 @@ If the issue persists, try setting the Mesh format dropdown to **OBJ** and re-ba
 
 Dilation is too narrow, or the engine is sampling at very high mip levels.
 
-**Fix**: increase **Dilation** to 16 or 32 and re-bake. If the engine generates many mip levels, you may also need to increase **Padding** to keep dilation rings from crossing.
+**Fix**: increase **Dilation** to 16 or 32 and re-Pack. If the engine generates many mip levels, you may also need to increase **Padding** to keep dilation rings from crossing.
 
 ### A normal map looks wrong on a rotated shell
 
-If you bake with **Allow 90 UV rotation** on but the normal map's channel is not recognised as a tangent-space normal, it will not be re-shaded.
+If you Pack with **Allow 90 UV rotation** on but the normal map's channel is not recognised as a tangent-space normal, it will not be re-shaded.
 
-**Fix**: rename the channel in the outliner to one containing `normal` (without `world` or `object`). Re-bake. The pixels for rotated shells will now be re-encoded automatically.
+**Fix**: rename the channel in the outliner to one containing `normal` (without `world` or `object`). Re-Pack. The pixels for rotated shells will now be re-encoded automatically.
+
+</details>
 
 ---
 
-## Project files
+<details>
+<summary><h2> Project files</h2></summary>
 
 ### Cannot save: "permission denied"
 
@@ -166,25 +196,30 @@ The texture files have moved or been deleted since the save.
 
 **Fix**: right-click each missing row → **Replace…**. If many rows share a moved root folder, fixing one will offer to rebase the rest.
 
+</details>
+
 ---
 
-## Performance
+<details>
+<summary><h2>Performance</h2></summary>
 
 ### Window pan / zoom feels sluggish on a high-res atlas
 
-Once the bake finishes, the preview reads from a small `.preview.webp` sidecar — should always be smooth even at 32 K. If it's not, check that the sidecar exists in your output folder. Missing sidecar means the preview is decoding the full atlas every frame.
+Once the Pack finishes, the preview reads from a small `.preview.webp` sidecar — should always be smooth even at 32 K. If it's not, check that the sidecar exists in your output folder. Missing sidecar means the preview is decoding the full atlas every frame.
 
-**Fix**: re-bake to regenerate the sidecar. Do not delete `.preview.webp` files manually unless you really need the disk space.
+**Fix**: re-Pack to regenerate the sidecar. Do not delete `.preview.webp` files manually unless you really need the disk space.
 
-### App uses lots of RAM during a 16 K bake
+### App uses lots of RAM during a 16 K Pack
 
-Expected. A 16 K × 16 K × 4-channel atlas is 1 GB in memory, and there are intermediate buffers during the bake.
+Expected. A 16 K × 16 K × 4-channel atlas is 1 GB in memory, and there are intermediate buffers during the Pack.
 
-**Fix**: drop the resolution to 4 K or 8 K for iteration and only bake at 16 K when you are ready to ship.
+**Fix**: drop the resolution to 4 K or 8 K for iteration and only Pack at 16 K when you are ready to ship.
 
-### Bake first time vs second time
+### Pack first time vs second time
 
-The first bake of a session pays a 3–5 second one-time JIT compile for some inner loops. Subsequent bakes in the same session are noticeably faster. Closing and reopening the app re-pays the JIT.
+The first Pack of a session pays a 3–5 second one-time JIT compile for some inner loops. Subsequent Packs in the same session are noticeably faster. Closing and reopening the app re-pays the JIT.
+
+</details>
 
 ---
 
