@@ -26,20 +26,20 @@ On first launch, macOS may say the app is from an unidentified developer. Right-
 
 The app needs WebKitGTK to draw its window. Most desktop distributions ship it. On a minimal install you can usually add it with your distribution's package manager (look for `webkit2gtk-4.1` or similar).
 
-## Optional features
+## Optional features (everything is included in prepackaged release binaries)
 
 A few features depend on optional libraries. The app launches and works without them; only the listed feature is unavailable until the library is present.
 
 - **FBX import / export** — requires the Autodesk FBX Python bindings (`fbxsdkpy`). Without it, OBJ, glTF, glb, PLY, and STL still work; FBX files are simply not loadable.
 - **EXR textures** — requires `OpenEXR`. Without it, EXR textures cannot be opened or written; PNG (8-bit and 16-bit) is unaffected.
 
-If you installed from a release package, these are bundled where licensing allows. If you built from source, follow the [README](https://github.com/Rev-Oconner/UV-Texture-Repacker) for the optional install steps.
+If you installed from a release package, these are bundled and you do not need to worry about them. If you built from source, follow the [README](https://github.com/Rev-Oconner/UV-Texture-Repacker) for the optional install steps.
 
 ## Where the app stores your data
 
 UV Texture Repacker keeps a small folder of per-user data:
 
-- **Windows**: `C:\Users\<you>\muvp\`
+- **Windows**: `%userprofile%\muvp\`
 - **macOS / Linux**: `~/muvp/`
 
 Inside you will find:
