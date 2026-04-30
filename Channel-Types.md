@@ -68,6 +68,11 @@ To rename a custom slot:
 
 The rename is purely cosmetic on your machine. The project file (`.muvp`) stores the slot key (`custom0`), not the renamed label, so a project shared with someone who has different rename labels still loads correctly.
 
+## Default regex auto assign rules
+
+The default auto assign rules are described [here](Texture-Channel-Regex-Rules) in details 
+
+
 ## Custom regex per channel
 
 In **Preferences** → **Channel match rules**, every channel has an optional **Regex** field. When you put a non-empty pattern there:
