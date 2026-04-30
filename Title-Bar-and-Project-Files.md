@@ -62,6 +62,9 @@ Pressing Enter is the same as clicking Save. Clicking outside the dialog is the 
 
 ## Recent files
 
+<img width="400" height="auto" alt="image" src="https://github.com/user-attachments/assets/1a9dcee7-64c3-4795-98ef-b4e1a8fb8ddd" />
+
+
 The Recent files popover shows the last ten projects you saved or opened, most recent first. Each entry is the filename in the title row with the directory underneath in dimmer text. Clicking an entry runs the unsaved-changes prompt for the current project, then opens the chosen one.
 
 If a recent entry no longer exists on disk, opening it shows an error and the entry is automatically removed from the list.
