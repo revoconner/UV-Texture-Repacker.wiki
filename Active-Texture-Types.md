@@ -17,21 +17,7 @@ Click the **Active Texture Types** button in the outliner header (next to the **
 
 ## The dialog
 
-```
-+--------------------------- Active Texture Types ---------------------------+
-|                                                                            |
-|       AVAILABLE                                       ACTIVE               |
-|   +-----------------+        > add                +-------------------+    |
-|   | Diffuse         |                             | Albedo            |    |
-|   | Roughness       |        < remove             | Normal            |    |
-|   | Metallic        |                             |                   |    |
-|   | Height          |                             |                   |    |
-|   | ...             |                             |                   |    |
-|   +-----------------+                             +-------------------+    |
-|                                                                            |
-|                          [Confirm]   [Reset]   [Close]                     |
-+----------------------------------------------------------------------------+
-```
+<img width="700" height="auto" alt="image" src="https://github.com/user-attachments/assets/51e44553-2ce5-4b1c-ba04-01acd346360f" />
 
 - **Available** — every channel the app knows about that is not currently active.
 - **Active** — channels active in this project.
@@ -41,7 +27,7 @@ You can also:
 
 - **Double-click** a channel to move it across.
 - **Drag and drop** a channel from one column to the other.
-- **Shift- or Ctrl-click** for multi-select before clicking the move arrow.
+- **Shift- or Ctrl-click** for multi-select before clicking the move arrow or dragging and dropping.
 
 Footer buttons:
 
@@ -55,18 +41,40 @@ Closing the dialog by clicking outside it or by pressing the X is the same as **
 
 The app ships with a fixed catalogue of canonical channel names. The most common ones:
 
-- **Albedo** / Diffuse / Base Color
-- **Normal** (tangent-space)
-- **World Space Normal**, **Object Space Normal**
-- **Bent Normals**
-- **Roughness**, **Glossiness**
-- **Metallic**, **Specular Level**, **Specular Color**
-- **Height**, **Displacement**, **Vector Displacement**
-- **Ambient Occlusion**
-- **Curvature**
-- **Opacity**, **Transmission**
-- **Emissive**
-- **Subsurface Scattering**, **Translucency**, **Anisotropy**, **Anisotropy Angle**, **Cavity**, **Thickness**, …
+- Albedo/ Base Color
+- Diffuse
+- Normal(tangent-space)
+- Roughness
+- Glossiness
+- Specular Level
+- Specular Color
+- Metallic
+- Height
+- Ambient Occlusion
+- Opacity
+- Emissive
+- Curvature
+- World Space Normal
+- Object Space Normal
+- Bent Normal
+- Displacement
+- Cavity
+- Convex
+- Anisotropy
+- Anisotropy Angle
+- Vector Displacement
+- Sheen
+- Fuzz
+- Bump
+- Clear Coat
+- Transmission
+- SSS
+- IOR
+- Thickness
+- Flow
+- ID
+- Lightnap
+- Mask
 - **custom0** through **custom9** — user-defined slots.
 
 The full list is visible in the Available column.
@@ -85,18 +93,7 @@ If you remove a channel from the Active list while textures in your project are 
 
 When at least one orphan exists, the Active column shrinks to make room for a **Replacement** drop zone with a red border:
 
-```
-       ACTIVE                              REPLACEMENT
-   +---------------+              +------------------------+
-   | Albedo        |              |  drop a channel here   |
-   | Normal        |              |  to re-route the       |
-   |               |              |  orphan textures       |
-   +---------------+              +------------------------+
-
-   The texture channel type 'Roughness' had 3 textures assigned.
-   To replace, drag a channel from Available or Active to this box.
-   If you confirm without reassigning, those textures will be removed.
-```
+<img width="700" height="auto" alt="image" src="https://github.com/user-attachments/assets/890416b2-1582-457e-8f2e-40dec67518ec" />
 
 You have three choices:
 
