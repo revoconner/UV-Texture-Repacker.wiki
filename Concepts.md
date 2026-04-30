@@ -104,10 +104,12 @@ The well-known C++ packer (via Python bindings). Characteristics:
 - **Does not support rotation in this app.** The Allow 90 UV rotation checkbox is disabled when xatlas is selected.
 - **Typical default-mode pack time**: ~0.2 seconds at 2 K, ~1 second at 4 K. Brute mode at 4 K can take a couple of minutes.
 
+**NOTE: Some of the limitations listed are due to implementation and not a limitation of the xatlas algorithm.**
+
 ### Which to use
 
 - **Default to Bitmap.** It is faster, predictable, supports rotation, and respects your resolution choice.
-- **Pick xatlas** when you want the smallest possible atlas and do not care about the exact final size — for example, you have one very tightly bound texture-memory budget and want to know "how small could this really get".
+- **Pick xatlas** when bitmap packer is not working as expected. Please submit a bug report if that happens.
 
 ---
 
@@ -157,6 +159,8 @@ before packing. The effect: meshes with more 3D surface area get proportionally 
 - You have already balanced UV density by hand. The pre-scale will undo your work.
 - Your input meshes use **mixed unit systems** — one mesh in centimetres, another in metres. The metric mesh will look 100× larger to the algorithm and dominate the atlas. There is no way for the app to detect this; the user has to make sure unit systems match.
 
+**NOTE: This toggle only controls the relation of each mesh's size to the others in scene. It does not control each individual UV islands/shells. This is because we do not want to disturb each assets UV shell texel density. Remember, these are supposed to be finished meshes with texturing work already done.**
+
 ---
 
 ## Atlas formats and bit depth
@@ -170,6 +174,8 @@ The Atlas format dropdown in [Controls and Pack](Controls-and-Pack) is a **floor
 Practical consequence: a project mixing 8-bit albedo and 16-bit normal maps can ship `atlas_Albedo.png` (8-bit) and `atlas_Normal.png` (16-bit) from a single PNG-8-default selection. Set the floor to PNG 16-bit if you want every channel at 16-bit.
 
 EXR atlases can be opened by most DCCs and engines. PNG 16-bit is supported by Unreal, Unity, Substance, Blender, and most other modern tooling.
+
+**NOTE: Packing at higher bit depth will not add extra information if the original textures are of lower bit depth.**
 
 ---
 
