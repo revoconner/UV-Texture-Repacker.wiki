@@ -2,6 +2,8 @@
 
 The left panel of the main window — sometimes also called the **Scene** panel. It lists every mesh you have added to the project; each mesh expands to show its bound texture children. The outliner is where you build up the input set for a bake.
 
+<img width="1800" height="auto" alt="image" src="https://github.com/user-attachments/assets/c454877b-7763-4f8b-b361-1b60f1c2f67c" />
+
 ## Layers and blocks
 
 Two terms used throughout this wiki:
@@ -40,7 +42,7 @@ Texture layers can be dragged between mesh blocks (see [Drag and drop](#drag-and
 
 Three ways:
 
-- Click **+ Mesh** at the bottom of the outliner.
+- Click **+ Mesh** at the bottom of the outliner. This will add the texture to the selected/highlighted block. If nothing is highlighted it will be added to the lowermost layer (you can drag and drop to arrange this later)
 - Right-click an empty area of the outliner and choose **Add mesh…**.
 - Use the title bar's **Open** button to open a `.muvp` project, which restores meshes saved earlier.
 
@@ -117,12 +119,16 @@ Inside the [Active Texture Types](Active-Texture-Types) dialog, channels can be 
 
 ## Context menus
 
-Right-click on any layer to see actions specific to it:
+Right click on the outliner is supported:
 
-- **Right-click a mesh layer**: Replace…, Add texture…, Remove.
-- **Right-click a texture layer**: Replace…, Remove.
+- **Right-click an empty area**: Add mesh
+- **Right-click a mesh layer**: Add Texture (to this mesh layer), Change Mesh file (relocate the file to another path), Open in explorer, remove all textures (only for this block), remove mesh
+- **Right-click a texture layer**: Assign to mesh (has sub-menu of all other meshes), change texture file  (relocate the file to another path), open in explorer, remove texture
 
-Right-clicking does not change the selection — the menu acts on the layer you right-clicked, regardless of whether it was selected first.
+<img width="300" height="auto" alt="image" src="https://github.com/user-attachments/assets/7ed353f6-c6ab-4a95-a197-8b4590e41694" />
+
+
+_**Right-clicking does not change the selection — the menu acts on the layer you right-clicked, regardless of whether it was selected first.**_
 
 ## Footer toggles
 
