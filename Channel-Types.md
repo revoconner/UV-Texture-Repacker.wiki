@@ -57,6 +57,8 @@ This is a partial list. The full set of canonical names is visible in the **Avai
 
 The app reserves ten slots called `custom0` through `custom9` for channels that do not have a canonical name. A common use is **ORM** (Occlusion / Roughness / Metallic packed into a single texture) — there is no canonical "ORM" channel, but you can rename `custom0` to "ORM" and use it.
 
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/f1f4ac66-002b-4bb5-a203-7e20abe5a8ab" />
+
 To rename a custom slot:
 
 1. Open **Preferences** (title bar) → the **Channel match rules** section.
